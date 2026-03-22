@@ -1,0 +1,16 @@
+services:
+  web-terminal:
+    build: .
+    container_name: web-terminal
+    #platform: linux/amd64
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - SHELL=/bin/bash
+    # Allows access to host Docker socket to run docker commands from the terminal
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
